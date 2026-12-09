@@ -38,9 +38,9 @@ Full write-up with recommendations: **[reports/INSIGHTS.md](reports/INSIGHTS.md)
 
 | Tool | Link | Build guide |
 |---|---|---|
-| Power BI | *add your Publish-to-web link* | [dashboard/powerbi](dashboard/powerbi/POWERBI_BUILD_GUIDE.md) (+ `measures.dax`, theme) |
+| Power BI | Ready-to-open project: [`Olist Sales Performance.pbip`](dashboard/powerbi/pbip) (TMDL model + report, loads data from this repo) | [dashboard/powerbi](dashboard/powerbi/POWERBI_BUILD_GUIDE.md) (+ `measures.dax`, theme) |
 | Tableau Public | *add your Tableau Public link* | [dashboard/tableau](dashboard/tableau/TABLEAU_BUILD_GUIDE.md) |
-| Looker Studio | *add your Looker Studio link* | [dashboard/looker-studio](dashboard/looker-studio/LOOKER_STUDIO_BUILD_GUIDE.md) |
+| Looker Studio | [**Open the live dashboard**](https://lookerstudio.google.com/reporting/50a49146-2e26-4bfd-995a-6c64d1baee24) | [dashboard/looker-studio](dashboard/looker-studio/LOOKER_STUDIO_BUILD_GUIDE.md) |
 
 ---
 
@@ -50,7 +50,8 @@ Full write-up with recommendations: **[reports/INSIGHTS.md](reports/INSIGHTS.md)
 01-sales-performance-analytics/
 ├── data/
 │   ├── raw/            # Olist CSVs (downloaded, not committed)
-│   └── processed/      # star schema + BI extracts (generated, not committed)
+│   ├── processed/      # star schema + BI extracts (generated, not committed)
+│   └── dashboard/      # small pre-aggregated cubes used by Power BI / Looker Studio / Tableau (committed)
 ├── sql/
 │   ├── 01_create_tables.sql        # star schema DDL (DuckDB / PostgreSQL)
 │   ├── 02_load_data_duckdb.sql     # load processed CSVs
@@ -59,7 +60,9 @@ Full write-up with recommendations: **[reports/INSIGHTS.md](reports/INSIGHTS.md)
 │   ├── download_data.py      # fetch raw data
 │   ├── build_star_schema.py  # clean + model the data
 │   ├── run_sql.py            # run all SQL questions → reports/sql_results/
-│   └── build_bi_extracts.py  # flat tables for Tableau / Looker Studio
+│   ├── build_bi_extracts.py  # flat tables for Tableau / Looker Studio
+│   ├── build_dashboard_extracts.py  # pre-aggregated cubes → data/dashboard/
+│   └── build_pbip.py         # generates the Power BI project (TMDL + report)
 ├── notebooks/
 │   ├── 01_data_quality_and_star_schema.ipynb
 │   ├── 02_sales_performance_analysis.ipynb
@@ -67,7 +70,7 @@ Full write-up with recommendations: **[reports/INSIGHTS.md](reports/INSIGHTS.md)
 ├── reports/
 │   ├── INSIGHTS.md, figures/, sql_results/
 │   └── forecast_weekly_orders.csv, forecast_category_plan.csv
-└── dashboard/  (powerbi/, tableau/, looker-studio/)
+└── dashboard/  (powerbi/ incl. pbip/, tableau/, looker-studio/)
 ```
 
 ## Data model (star schema)
