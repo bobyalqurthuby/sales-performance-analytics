@@ -1,0 +1,15 @@
+relationship d962b2f0-e52a-501c-895f-6a8b4b1615a6
+	fromColumn: Orders.month
+	toColumn: Date.Date
+
+relationship a1a321ef-a6ee-586d-9714-f9eaa6616504
+	fromColumn: Categories.month
+	toColumn: Date.Date
+
+relationship f269a8a8-18bb-5bee-9c2a-e41bbb53df7e
+	fromColumn: Orders.customer_region
+	toColumn: Region.Region
+
+relationship 058245e8-3ed9-57e3-88d6-df88a45e785f
+	fromColumn: Categories.customer_region
+	toColumn: Region.Region

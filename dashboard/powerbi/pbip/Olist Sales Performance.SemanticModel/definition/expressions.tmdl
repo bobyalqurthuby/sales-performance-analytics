@@ -1,0 +1,4 @@
+expression DataUrl = "https://raw.githubusercontent.com/bobyalqurthuby/sales-performance-analytics/main/data/dashboard/" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: c331531c-a343-5139-bdcd-afd18314a3ad
+
+	annotation PBI_ResultType = Text
