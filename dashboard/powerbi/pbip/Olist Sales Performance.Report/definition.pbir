@@ -1,0 +1,9 @@
+{
+  "version": "4.0",
+  "datasetReference": {
+    "byPath": {
+      "path": "../Olist Sales Performance.SemanticModel"
+    },
+    "byConnection": null
+  }
+}
