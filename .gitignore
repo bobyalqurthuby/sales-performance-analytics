@@ -1,0 +1,17 @@
+# Data is downloaded / regenerated locally (too large for GitHub)
+data/raw/*.csv
+data/processed/*.csv
+*.duckdb
+*.duckdb.wal
+
+# Python / Jupyter
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
