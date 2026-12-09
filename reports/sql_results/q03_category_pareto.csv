@@ -1,0 +1,75 @@
+product_category,revenue,units,avg_price,share_pct,cumulative_share_pct,revenue_rank
+Health Beauty,1251146.0,9585,130.53,9.3,9.3,1
+Watches Gifts,1194825.0,5965,200.31,8.88,18.19,2
+Bed Bath Table,1035485.0,11089,93.38,7.7,25.89,3
+Sports Leisure,977729.0,8573,114.05,7.27,33.15,4
+Computers Accessories,902923.0,7760,116.36,6.71,39.87,5
+Furniture Decor,721584.0,8229,87.69,5.37,45.23,6
+Housewares,625539.0,6903,90.62,4.65,49.88,7
+Cool Stuff,619724.0,3772,164.3,4.61,54.49,8
+Auto,585177.0,4195,139.49,4.35,58.84,9
+Garden Tools,479650.0,4323,110.95,3.57,62.41,10
+Toys,475702.0,4059,117.2,3.54,65.95,11
+Baby,408941.0,3032,134.88,3.04,68.99,12
+Perfumery,391770.0,3373,116.15,2.91,71.9,13
+Telephony,322082.0,4518,71.29,2.39,74.29,14
+Office Furniture,272280.0,1684,161.69,2.02,76.32,15
+Stationery,229594.0,2505,91.65,1.71,78.03,16
+Computers,222963.0,203,1098.34,1.66,79.68,17
+Pet Shop,213077.0,1938,109.95,1.58,81.27,18
+Small Appliances,187907.0,671,280.04,1.4,82.67,19
+Musical Instruments,187788.0,669,280.7,1.4,84.06,20
+Unknown,178507.0,1587,112.48,1.33,85.39,21
+Electronics,156972.0,2754,57.0,1.17,86.56,22
+Fashion Bags Accessories,151239.0,2016,75.02,1.12,87.68,23
+Consoles Games,151045.0,1117,135.22,1.12,88.8,24
+Construction Tools Construction,144550.0,927,155.93,1.07,89.88,25
+Luggage Accessories,140111.0,1088,128.78,1.04,90.92,26
+Home Appliances 2,110650.0,235,470.85,0.82,91.74,27
+Home Construction,83010.0,603,137.66,0.62,92.36,28
+Home Appliances,80001.0,769,104.03,0.59,92.95,29
+Agro Industry And Commerce,72530.0,212,342.12,0.54,93.49,30
+Furniture Living Room,68639.0,501,137.0,0.51,94.0,31
+Home Confort,58572.0,434,134.96,0.44,94.44,32
+Fixed Telephony,57119.0,256,223.12,0.42,94.86,33
+Air Conditioning,53016.0,285,186.02,0.39,95.26,34
+Audio,50512.0,361,139.92,0.38,95.63,35
+Small Appliances Home Oven And Coffee,47446.0,76,624.29,0.35,95.99,36
+Kitchen Dining Laundry Garden Furniture,45925.0,278,165.2,0.34,96.33,37
+Books General Interest,45503.0,545,83.49,0.34,96.67,38
+Construction Tools Lights,40002.0,302,132.46,0.3,96.96,39
+Construction Tools Safety,39589.0,189,209.47,0.29,97.26,40
+Industry Commerce And Business,39310.0,264,148.9,0.29,97.55,41
+Food,29164.0,508,57.41,0.22,97.77,42
+Market Place,26982.0,297,90.85,0.2,97.97,43
+Costruction Tools Garden,25552.0,234,109.2,0.19,98.16,44
+Art,24168.0,208,116.19,0.18,98.34,45
+Fashion Shoes,23323.0,259,90.05,0.17,98.51,46
+Drinks,22379.0,378,59.2,0.17,98.68,47
+Signaling And Security,21509.0,199,108.09,0.16,98.84,48
+Furniture Bedroom,20029.0,109,183.75,0.15,98.99,49
+Books Technical,18829.0,266,70.79,0.14,99.13,50
+Costruction Tools Tools,15904.0,103,154.41,0.12,99.24,51
+Food Drink,15119.0,276,54.78,0.11,99.36,52
+Fashion Male Clothing,10724.0,130,82.49,0.08,99.44,53
+Fashion Underwear Beach,9542.0,131,72.84,0.07,99.51,54
+Christmas Supplies,8788.0,152,57.81,0.07,99.57,55
+Tablets Printing Image,7528.0,83,90.7,0.06,99.63,56
+Cine Photo,6933.0,72,96.3,0.05,99.68,57
+Music,6034.0,38,158.8,0.04,99.73,58
+Books Imported,4640.0,60,77.33,0.03,99.76,59
+Dvds Blu Ray,4559.0,62,73.54,0.03,99.79,60
+Party Supplies,4485.0,43,104.31,0.03,99.83,61
+Furniture Mattress And Upholstery,4368.0,38,114.95,0.03,99.86,62
+Portateis Cozinha E Preparadores De Alimentos,3934.0,14,280.97,0.03,99.89,63
+Fashio Female Clothing,2749.0,47,58.48,0.02,99.91,64
+Fashion Sport,2120.0,30,70.65,0.02,99.93,65
+La Cuisine,2055.0,14,146.78,0.02,99.94,66
+Arts And Craftmanship,1814.0,24,75.58,0.01,99.95,67
+Diapers And Hygiene,1404.0,37,37.94,0.01,99.96,68
+Pc Gamer,1307.0,8,163.37,0.01,99.97,69
+Flowers,1110.0,33,33.64,0.01,99.98,70
+Home Comfort 2,760.0,30,25.34,0.01,99.99,71
+Cds Dvds Musicals,730.0,14,52.14,0.01,99.99,72
+Fashion Childrens Clothes,570.0,8,71.23,0.0,100.0,73
+Security And Services,283.0,2,141.64,0.0,100.0,74

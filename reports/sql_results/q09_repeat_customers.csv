@@ -1,0 +1,4 @@
+segment,customers,customer_share_pct,revenue_share_pct
+1 order,91832,96.96,94.44
+2 orders,2640,2.79,4.82
+3+ orders,235,0.25,0.74
