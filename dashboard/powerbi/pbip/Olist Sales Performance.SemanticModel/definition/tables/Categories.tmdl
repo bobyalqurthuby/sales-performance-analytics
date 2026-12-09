@@ -1,0 +1,90 @@
+table Categories
+	lineageTag: 256e8e3e-e680-5f93-9d3d-a0ff9bb2663c
+
+	/// Sum of item prices, by product category.
+	measure 'Item Revenue' = SUM ( Categories[item_revenue] )
+		formatString: R$ #,0
+		lineageTag: 99fda8c2-6e67-5baa-9769-139c635fe1e2
+
+	/// Order items sold.
+	measure 'Items Sold' = SUM ( Categories[items] )
+		formatString: #,0
+		lineageTag: 7a294f96-d4cb-50be-baad-4a2261c14c9e
+
+	column month
+		dataType: dateTime
+		isHidden
+		formatString: mmm yyyy
+		lineageTag: d0ab8e6c-a71e-5b16-a69c-16236c885f88
+		summarizeBy: none
+		sourceColumn: month
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column product_category
+		dataType: string
+		lineageTag: 0dac1549-3e3b-5c5a-824e-b5c1a2ebc9f3
+		summarizeBy: none
+		sourceColumn: product_category
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_region
+		dataType: string
+		isHidden
+		lineageTag: 55dd6ba1-64fe-5b02-9c21-026acc6cfa4a
+		summarizeBy: none
+		sourceColumn: customer_region
+
+		annotation SummarizationSetBy = Automatic
+
+	column item_revenue
+		dataType: double
+		isHidden
+		formatString: #,0.00
+		lineageTag: b823f27a-ecb5-5f78-aea9-85203776089c
+		summarizeBy: sum
+		sourceColumn: item_revenue
+
+		annotation SummarizationSetBy = Automatic
+
+	column items
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: 9b6fe339-c9f2-598b-822a-d27b57999992
+		summarizeBy: sum
+		sourceColumn: items
+
+		annotation SummarizationSetBy = Automatic
+
+	column orders
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: 8ee8bddd-458b-5ee1-ac85-d8501a7f9330
+		summarizeBy: sum
+		sourceColumn: orders
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Categories = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(Web.Contents(DataUrl, [RelativePath = "category_cube.csv"]), [Delimiter = ",", Columns = 6, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {
+					        {"month", type date},
+					        {"product_category", type text},
+					        {"customer_region", type text},
+					        {"item_revenue", type number},
+					        {"items", Int64.Type},
+					        {"orders", Int64.Type}
+				    }, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

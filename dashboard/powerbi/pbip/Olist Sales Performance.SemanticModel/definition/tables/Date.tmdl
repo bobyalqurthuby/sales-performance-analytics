@@ -1,0 +1,85 @@
+table Date
+	lineageTag: f819d4b5-b2f8-5573-bad1-ff60c6ba1cce
+	dataCategory: Time
+
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: dd mmm yyyy
+		lineageTag: d8de153e-078d-574a-90c7-ac51ebf6c082
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 8d43d805-22aa-5210-9daa-f8581d495474
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Year]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quarter
+		dataType: string
+		lineageTag: 755dad8e-41c3-57df-88d9-d61c1c907276
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Quarter]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month
+		dataType: string
+		lineageTag: 9ceebb4d-0fdc-5e14-8075-6ca503e07e78
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Month]
+		sortByColumn: 'Year Month Num'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Start'
+		dataType: dateTime
+		formatString: mmm yyyy
+		lineageTag: 01314e17-1376-543e-9889-6c6ab2150ef6
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Month Start]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Year Month Num'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: d1d7ad44-51d0-520a-b00e-b38dac7e946e
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Year Month Num]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Date = calculated
+		mode: import
+		source = ```
+				VAR _days = CALENDAR ( DATE ( 2017, 1, 1 ), DATE ( 2018, 8, 31 ) )
+				RETURN
+				    ADDCOLUMNS (
+				        _days,
+				        "Year", YEAR ( [Date] ),
+				        "Quarter", "Q" & QUARTER ( [Date] ),
+				        "Month", FORMAT ( [Date], "mmm yyyy" ),
+				        "Month Start", DATE ( YEAR ( [Date] ), MONTH ( [Date] ), 1 ),
+				        "Year Month Num", YEAR ( [Date] ) * 100 + MONTH ( [Date] )
+				    )
+				```
+
+	annotation PBI_Id = 51596f51f2ee575b894582529afae3fe

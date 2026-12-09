@@ -1,0 +1,209 @@
+table Orders
+	lineageTag: 663d8165-e4c7-5cc5-aed0-2cadef8a0802
+
+	/// GMV: item price of revenue orders (excl. canceled/unavailable).
+	measure 'Total Revenue' = SUM ( Orders[revenue] )
+		formatString: R$ #,0
+		lineageTag: dca0f3e0-b1e2-5612-8ec2-793a9232b8a5
+
+	/// Number of revenue orders.
+	measure 'Total Orders' = SUM ( Orders[orders] )
+		formatString: #,0
+		lineageTag: 2f3d7e6a-dc67-503f-9745-fd8799dcc111
+
+	/// Average order value.
+	measure AOV = DIVIDE ( [Total Revenue], [Total Orders] )
+		formatString: R$ #,0.00
+		lineageTag: 22d912b0-bec1-5cf8-bfc7-c59ee6ebb0f3
+
+	/// Share of delivered orders that arrived after the estimated date.
+	measure 'Late Rate' = DIVIDE ( SUM ( Orders[late_orders] ), SUM ( Orders[delivered_orders] ) )
+		formatString: 0.0%
+		lineageTag: 8e46761b-0419-544a-a41c-625992ca3ab5
+
+	/// Average review score (1-5).
+	measure 'Avg Review' = DIVIDE ( SUM ( Orders[review_sum] ), SUM ( Orders[review_count] ) )
+		formatString: 0.00
+		lineageTag: e0c1de34-8135-566b-9218-9dec2254c4b4
+
+	/// Share of reviews scored 1 or 2.
+	measure 'Bad Review Rate' = DIVIDE ( SUM ( Orders[bad_reviews] ), SUM ( Orders[review_count] ) )
+		formatString: 0.0%
+		lineageTag: 0c8e37f4-f829-5b49-b777-3fb9788cc318
+
+	/// Share of orders placed by a returning customer.
+	measure 'Repeat Order Rate' = DIVIDE ( SUM ( Orders[repeat_orders] ), [Total Orders] )
+		formatString: 0.0%
+		lineageTag: 99463c07-457e-5132-bfd2-d96d67de292e
+
+	/// Revenue in the same period last year.
+	measure 'Revenue PY' = CALCULATE ( [Total Revenue], SAMEPERIODLASTYEAR ( 'Date'[Date] ) )
+		formatString: R$ #,0
+		lineageTag: 65ae9fb2-6562-54c1-8d6a-b9f40ea69b9e
+
+	/// Year-over-year revenue growth.
+	measure 'Revenue YoY %' = DIVIDE ( [Total Revenue] - [Revenue PY], [Revenue PY] )
+		formatString: +0.0%;-0.0%;0.0%
+		lineageTag: d301f7eb-8102-5712-bfb6-114a5422a395
+
+	column month
+		dataType: dateTime
+		isHidden
+		formatString: mmm yyyy
+		lineageTag: 227c665f-fa1a-5ad3-8705-8cfdeca759ef
+		summarizeBy: none
+		sourceColumn: month
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column customer_state
+		dataType: string
+		lineageTag: 83d48ea9-73bf-5986-abca-a0c3164fe3d4
+		summarizeBy: none
+		sourceColumn: customer_state
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_region
+		dataType: string
+		isHidden
+		lineageTag: 69563a14-8f16-571a-9ad5-5ad46916e396
+		summarizeBy: none
+		sourceColumn: customer_region
+
+		annotation SummarizationSetBy = Automatic
+
+	column payment_type
+		dataType: string
+		lineageTag: 6a0d7239-12e4-5e2b-a15a-77985aed6ab2
+		summarizeBy: none
+		sourceColumn: payment_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column delivery_status
+		dataType: string
+		lineageTag: da21bd93-8a7d-5591-8db0-b1593801af1e
+		summarizeBy: none
+		sourceColumn: delivery_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column revenue
+		dataType: double
+		isHidden
+		formatString: #,0.00
+		lineageTag: e99e43c6-47d7-5a2d-9970-f4831231955f
+		summarizeBy: sum
+		sourceColumn: revenue
+
+		annotation SummarizationSetBy = Automatic
+
+	column freight
+		dataType: double
+		isHidden
+		formatString: #,0.00
+		lineageTag: 0b7f13b1-12d2-5933-9dbc-fd1c569667f2
+		summarizeBy: sum
+		sourceColumn: freight
+
+		annotation SummarizationSetBy = Automatic
+
+	column orders
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: d21e1288-9760-5fca-8897-9228ad2b464e
+		summarizeBy: sum
+		sourceColumn: orders
+
+		annotation SummarizationSetBy = Automatic
+
+	column delivered_orders
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: 367654bf-4036-5d3f-b773-459585f27e70
+		summarizeBy: sum
+		sourceColumn: delivered_orders
+
+		annotation SummarizationSetBy = Automatic
+
+	column late_orders
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: 5734f0f8-0d00-5e03-b56c-b6050ed0b004
+		summarizeBy: sum
+		sourceColumn: late_orders
+
+		annotation SummarizationSetBy = Automatic
+
+	column review_sum
+		dataType: double
+		isHidden
+		formatString: #,0
+		lineageTag: 0151f799-9894-5924-95b9-b5cb380620ce
+		summarizeBy: sum
+		sourceColumn: review_sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column review_count
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: daeffd12-45dd-5cdf-be61-02ae85a3d24b
+		summarizeBy: sum
+		sourceColumn: review_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column bad_reviews
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: e7c63c3e-2bbf-5bab-b4d8-ed3e4a2ff990
+		summarizeBy: sum
+		sourceColumn: bad_reviews
+
+		annotation SummarizationSetBy = Automatic
+
+	column repeat_orders
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: dbe137b2-7ca0-5501-976f-7f1ac3d9ae9f
+		summarizeBy: sum
+		sourceColumn: repeat_orders
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Orders = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(Web.Contents(DataUrl, [RelativePath = "orders_cube.csv"]), [Delimiter = ",", Columns = 14, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {
+					        {"month", type date},
+					        {"customer_state", type text},
+					        {"customer_region", type text},
+					        {"payment_type", type text},
+					        {"delivery_status", type text},
+					        {"revenue", type number},
+					        {"freight", type number},
+					        {"orders", Int64.Type},
+					        {"delivered_orders", Int64.Type},
+					        {"late_orders", Int64.Type},
+					        {"review_sum", type number},
+					        {"review_count", Int64.Type},
+					        {"bad_reviews", Int64.Type},
+					        {"repeat_orders", Int64.Type}
+				    }, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

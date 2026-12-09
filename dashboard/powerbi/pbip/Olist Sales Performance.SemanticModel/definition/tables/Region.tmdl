@@ -1,0 +1,24 @@
+table Region
+	lineageTag: d348aaf2-1aae-5dd2-a6fe-ec36ab1c887f
+
+	column Region
+		dataType: string
+		lineageTag: f1318bee-3468-568e-b578-d27a13406aa4
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Region]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Region = calculated
+		mode: import
+		source = ```
+				DISTINCT (
+				    UNION (
+				        SELECTCOLUMNS ( Orders, "Region", Orders[customer_region] ),
+				        SELECTCOLUMNS ( Categories, "Region", Categories[customer_region] )
+				    )
+				)
+				```
+
+	annotation PBI_Id = 661da25035795cacb82096c5a1457f4b
