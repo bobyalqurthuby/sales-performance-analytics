@@ -1,0 +1,122 @@
+// =====================================================================
+// DAX measures for the Olist Sales Performance dashboard
+// Create a blank table named "_Measures" (Enter Data -> OK) and add each
+// measure below to it (Modeling -> New measure). Set formats as noted.
+// =====================================================================
+
+// ---------- Core sales (order grain: fact_orders) ----------
+Revenue =
+CALCULATE ( SUM ( fact_orders[gmv] ), fact_orders[is_revenue_order] = TRUE () )
+// Format: Currency, R$, 0 decimals
+
+Orders =
+CALCULATE ( COUNTROWS ( fact_orders ), fact_orders[is_revenue_order] = TRUE () )
+
+Customers =
+CALCULATE ( DISTINCTCOUNT ( fact_orders[customer_unique_id] ), fact_orders[is_revenue_order] = TRUE () )
+
+AOV =
+DIVIDE ( [Revenue], [Orders] )
+// Format: Currency, 2 decimals
+
+Freight % of Revenue =
+DIVIDE (
+    CALCULATE ( SUM ( fact_orders[freight] ), fact_orders[is_revenue_order] = TRUE () ),
+    [Revenue]
+)
+// Format: Percentage, 1 decimal
+
+// ---------- Time intelligence (requires dim_date marked as date table) ----------
+Revenue PM =
+CALCULATE ( [Revenue], DATEADD ( dim_date[date], -1, MONTH ) )
+
+Revenue MoM % =
+DIVIDE ( [Revenue] - [Revenue PM], [Revenue PM] )
+
+Revenue SPLY =
+CALCULATE ( [Revenue], SAMEPERIODLASTYEAR ( dim_date[date] ) )
+
+Revenue YoY % =
+DIVIDE ( [Revenue] - [Revenue SPLY], [Revenue SPLY] )
+
+Revenue YTD =
+TOTALYTD ( [Revenue], dim_date[date] )
+
+Revenue 3M Rolling Avg =
+DIVIDE (
+    CALCULATE ( [Revenue], DATESINPERIOD ( dim_date[date], MAX ( dim_date[date] ), -3, MONTH ) ),
+    3
+)
+
+// ---------- Delivery & satisfaction ----------
+Delivered Orders =
+CALCULATE ( COUNTROWS ( fact_orders ), fact_orders[is_delivered] = TRUE () )
+
+Late Rate =
+CALCULATE ( AVERAGE ( fact_orders[is_late] ), fact_orders[is_delivered] = TRUE () )
+// Format: Percentage, 1 decimal
+
+On-time Rate =
+1 - [Late Rate]
+
+Avg Delivery Days =
+CALCULATE ( AVERAGE ( fact_orders[delivery_days] ), fact_orders[is_delivered] = TRUE () )
+// Format: Decimal, 1 decimal
+
+Avg Review =
+AVERAGE ( fact_orders[review_score] )
+// Format: Decimal, 2 decimals
+
+Bad Review % =
+DIVIDE (
+    CALCULATE ( COUNTROWS ( fact_orders ), fact_orders[review_score] <= 2 ),
+    CALCULATE ( COUNTROWS ( fact_orders ), NOT ISBLANK ( fact_orders[review_score] ) )
+)
+
+// ---------- Customers ----------
+Repeat Customers =
+COUNTROWS (
+    FILTER (
+        VALUES ( fact_orders[customer_unique_id] ),
+        CALCULATE ( [Orders] ) > 1
+    )
+)
+
+Repeat Customer % =
+DIVIDE ( [Repeat Customers], [Customers] )
+
+// ---------- Item grain (fact_order_items) - use on category / seller pages ----------
+Item Revenue =
+CALCULATE ( SUM ( fact_order_items[price] ), fact_order_items[is_revenue_order] = TRUE () )
+
+Units Sold =
+CALCULATE ( COUNTROWS ( fact_order_items ), fact_order_items[is_revenue_order] = TRUE () )
+
+Avg Item Price =
+DIVIDE ( [Item Revenue], [Units Sold] )
+
+Category Share % =
+DIVIDE ( [Item Revenue], CALCULATE ( [Item Revenue], ALL ( dim_product[product_category] ) ) )
+
+Active Sellers =
+CALCULATE ( DISTINCTCOUNT ( fact_order_items[seller_id] ), fact_order_items[is_revenue_order] = TRUE () )
+
+Revenue per Seller =
+DIVIDE ( [Item Revenue], [Active Sellers] )
+
+Top 10% Seller Revenue Share =
+VAR SellerRev =
+    ADDCOLUMNS ( VALUES ( fact_order_items[seller_id] ), "@rev", [Item Revenue] )
+VAR TopN =
+    ROUNDUP ( COUNTROWS ( SellerRev ) * 0.10, 0 )
+VAR TopSellers =
+    TOPN ( TopN, SellerRev, [@rev], DESC )
+RETURN
+    DIVIDE ( SUMX ( TopSellers, [@rev] ), SUMX ( SellerRev, [@rev] ) )
+
+Category Revenue Rank =
+RANKX ( ALL ( dim_product[product_category] ), [Item Revenue], , DESC, DENSE )
+
+// ---------- Dynamic titles ----------
+Title Revenue =
+"Revenue " & FORMAT ( [Revenue], "R$#,0" ) & "  ·  YoY " & FORMAT ( [Revenue YoY %], "+0.0%;-0.0%" )
